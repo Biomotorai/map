@@ -2539,9 +2539,9 @@
   },
   {
     "id": 2671,
-    "lat": 54.710926,
-    "lng": 25.239982,
-    "address": "Buivydiškių g. 5, Vilnius",
+    "lat": 54.710581,
+    "lng": 25.237429,
+    "address": "Buivydiškių g. 8, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -2799,15 +2799,6 @@
     "active": true
   },
   {
-    "id": 2695,
-    "lat": 54.72016,
-    "lng": 25.20376,
-    "address": "Helsinkio g. 16, Vilnius",
-    "city": "Vilnius",
-    "country": "Lietuva",
-    "active": true
-  },
-  {
     "id": 2687,
     "lat": 54.71278,
     "lng": 25.1869,
@@ -2872,8 +2863,8 @@
   },
   {
     "id": 2659,
-    "lat": 54.66917,
-    "lng": 25.21056,
+    "lat": 54.667947,
+    "lng": 25.210203,
     "address": "Jonažolių g. 13, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
@@ -3016,9 +3007,9 @@
   },
   {
     "id": 2583,
-    "lat": 54.71807,
-    "lng": 25.29546,
-    "address": "Kareivių g. 4, Vilnius",
+    "lat": 54.71814,
+    "lng": 25.298247,
+    "address": "Kareivių g. 9, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3091,6 +3082,15 @@
     "lat": 54.6962,
     "lng": 25.27925,
     "address": "Konstitucijos pr. 3",
+    "city": "Vilnius",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2695,
+    "lat": 54.713915,
+    "lng": 25.210137,
+    "address": "Kopenhagos g. 10, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3213,15 +3213,6 @@
     "active": true
   },
   {
-    "id": 2704,
-    "lat": 54.682463,
-    "lng": 25.19619,
-    "address": "Loretos Asanavičiūtės g. 1H, Vilnius",
-    "city": "Vilnius",
-    "country": "Lietuva",
-    "active": true
-  },
-  {
     "id": 2700,
     "lat": 54.68454,
     "lng": 25.20476,
@@ -3235,6 +3226,15 @@
     "lat": 54.693679,
     "lng": 25.215632,
     "address": "Loretos Asanavičiūtės g. 29, Vilnius",
+    "city": "Vilnius",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2704,
+    "lat": 54.680573,
+    "lng": 25.189588,
+    "address": "M. Mironaitės g. 12, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3322,8 +3322,8 @@
   },
   {
     "id": 2653,
-    "lat": 54.66684,
-    "lng": 25.2159,
+    "lat": 54.666268,
+    "lng": 25.215297,
     "address": "Neužmirštuolių g. 2, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
@@ -3379,15 +3379,6 @@
     "lat": 54.7004,
     "lng": 25.24507,
     "address": "Paribio g. 43, Vilnius",
-    "city": "Vilnius",
-    "country": "Lietuva",
-    "active": true
-  },
-  {
-    "id": 2654,
-    "lat": 54.673608,
-    "lng": 25.224394,
-    "address": "Parodų g. 1A, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3655,9 +3646,9 @@
   },
   {
     "id": 2585,
-    "lat": 54.69523,
-    "lng": 25.29398,
-    "address": "Šeimyniškių g. 23, Vilnius",
+    "lat": 54.695418,
+    "lng": 25.29285,
+    "address": "Šeimyniškių g. 30, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3790,9 +3781,9 @@
   },
   {
     "id": 2699,
-    "lat": 54.71549,
-    "lng": 25.2152,
-    "address": "Taikos g. 132A, Vilnius",
+    "lat": 54.71572,
+    "lng": 25.214905,
+    "address": "Taikos g. 155A, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3826,9 +3817,9 @@
   },
   {
     "id": 2692,
-    "lat": 54.72132,
-    "lng": 25.2175,
-    "address": "Taikos g. 70, Vilnius",
+    "lat": 54.721403,
+    "lng": 25.215986,
+    "address": "Taikos g. 77, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3853,9 +3844,9 @@
   },
   {
     "id": 2677,
-    "lat": 54.71099,
-    "lng": 25.24879,
-    "address": "Ukmergės g. 184, Vilnius",
+    "lat": 54.711487,
+    "lng": 25.248361,
+    "address": "Ukmergės g. 198, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -4077,6 +4068,15 @@
     "active": true
   },
   {
+    "id": 2654,
+    "lat": 54.675466,
+    "lng": 25.209663,
+    "address": "Žėručio g. 11, Vilnius",
+    "city": "Vilnius",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
     "id": 2573,
     "lat": 54.72561,
     "lng": 25.29832,
@@ -4087,9 +4087,9 @@
   },
   {
     "id": 2575,
-    "lat": 54.72267,
-    "lng": 25.29796,
-    "address": "Žirmūnų g. 145, Vilnius",
+    "lat": 54.724144,
+    "lng": 25.299518,
+    "address": "Žirmūnų g. 118, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -4132,9 +4132,9 @@
   },
   {
     "id": 2578,
-    "lat": 54.71919,
-    "lng": 25.30381,
-    "address": "Žirmūnų g. 89A, Vilnius",
+    "lat": 54.71888,
+    "lng": 25.304549,
+    "address": "Žirmūnų g. 87, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
