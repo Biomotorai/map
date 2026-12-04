@@ -271,9 +271,9 @@
   },
   {
     "id": 1801,
-    "lat": 56.245139,
-    "lng": 23.614934,
-    "address": "Medžiotojų g. 4, Joniškis",
+    "lat": 56.241129,
+    "lng": 23.6146,
+    "address": "M. Slančiausko g. 3, Joniškis",
     "city": "Joniškis",
     "country": "Lietuva",
     "active": true
@@ -288,10 +288,28 @@
     "active": true
   },
   {
+    "id": 2777,
+    "lat": 56.154631,
+    "lng": 23.524282,
+    "address": "Mokyklos g. 3, Gataučiai",
+    "city": "Joniškis",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
     "id": 1759,
     "lat": 56.243285,
     "lng": 23.627901,
     "address": "Pakluonių g. 58, Joniškis",
+    "city": "Joniškis",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 1820,
+    "lat": 56.307368,
+    "lng": 23.39088,
+    "address": "Taikos g. 4 , Skaistgirys",
     "city": "Joniškis",
     "country": "Lietuva",
     "active": true
@@ -2187,19 +2205,28 @@
     "active": true
   },
   {
-    "id": 1903,
-    "lat": 55.236459,
-    "lng": 24.768357,
-    "address": "Linų g. 12, Ukmergė",
+    "id": 1901,
+    "lat": 55.240231,
+    "lng": 24.780639,
+    "address": "Miškų g. 42, Ukmergė",
     "city": "Ukmergė",
     "country": "Lietuva",
     "active": true
   },
   {
-    "id": 1901,
-    "lat": 55.240231,
-    "lng": 24.780639,
-    "address": "Miškų g. 42, Ukmergė",
+    "id": 1903,
+    "lat": 55.246201,
+    "lng": 24.80414,
+    "address": "Nuotekų g. 118, Ukmergė",
+    "city": "Ukmergė",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2778,
+    "lat": 55.255622,
+    "lng": 24.768913,
+    "address": "Vaižganto g. 17 , Ukmergė",
     "city": "Ukmergė",
     "country": "Lietuva",
     "active": true
@@ -4208,15 +4235,6 @@
     "lng": 26.436596,
     "address": "Veteranų g. 6, Visaginas",
     "city": "Visaginas",
-    "country": "Lietuva",
-    "active": true
-  },
-  {
-    "id": 1820,
-    "lat": 56.361934,
-    "lng": 23.249937,
-    "address": "Gedimino g. 1, Žagarė",
-    "city": "Žagarė",
     "country": "Lietuva",
     "active": true
   },
