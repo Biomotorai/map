@@ -2799,15 +2799,6 @@
     "active": true
   },
   {
-    "id": 2687,
-    "lat": 54.71278,
-    "lng": 25.1869,
-    "address": "I. Simonaitytės g. 9, Vilnius",
-    "city": "Vilnius",
-    "country": "Lietuva",
-    "active": true
-  },
-  {
     "id": 2684,
     "lat": 54.710539,
     "lng": 25.182255,
@@ -2893,15 +2884,6 @@
     "lat": 54.72681,
     "lng": 25.23882,
     "address": "Jurgio Baltrušaičio g. 3, Vilnius",
-    "city": "Vilnius",
-    "country": "Lietuva",
-    "active": true
-  },
-  {
-    "id": 2696,
-    "lat": 54.7219,
-    "lng": 25.22263,
-    "address": "Justiniškių g. 117, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3375,6 +3357,15 @@
     "active": true
   },
   {
+    "id": 2685,
+    "lat": 54.7045,
+    "lng": 25.186223,
+    "address": "Papilėnų g. 7, Vilnius",
+    "city": "Vilnius",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
     "id": 2743,
     "lat": 54.7004,
     "lng": 25.24507,
@@ -3430,9 +3421,9 @@
   },
   {
     "id": 2680,
-    "lat": 54.710297,
-    "lng": 25.16349,
-    "address": "Pilkalnio g. 3, Vilnius",
+    "lat": 54.707798,
+    "lng": 25.162677,
+    "address": "Pilkalnio g. 37, Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3442,6 +3433,15 @@
     "lat": 54.604933,
     "lng": 25.261855,
     "address": "Pranciškaus Žvirkos g. 1, Vilnius",
+    "city": "Vilnius",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2687,
+    "lat": 54.712382,
+    "lng": 25.186885,
+    "address": "Priegliaus g. 11 , Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
@@ -3816,6 +3816,15 @@
     "active": true
   },
   {
+    "id": 2696,
+    "lat": 54.721074,
+    "lng": 25.225017,
+    "address": "Taikos g. 55, Vilnius",
+    "city": "Vilnius",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
     "id": 2692,
     "lat": 54.721403,
     "lng": 25.215986,
@@ -3996,15 +4005,6 @@
     "active": true
   },
   {
-    "id": 2686,
-    "lat": 54.706633,
-    "lng": 25.188991,
-    "address": "Vydūno g. 2, Vilnius",
-    "city": "Vilnius",
-    "country": "Lietuva",
-    "active": true
-  },
-  {
     "id": 2683,
     "lat": 54.7072,
     "lng": 25.1755,
@@ -4014,10 +4014,10 @@
     "active": true
   },
   {
-    "id": 2685,
-    "lat": 54.702164,
-    "lng": 25.205255,
-    "address": "Vytauto Pociūno g. 8, Vilnius",
+    "id": 2686,
+    "lat": 54.707339,
+    "lng": 25.184404,
+    "address": "Vydūno g. 8A , Vilnius",
     "city": "Vilnius",
     "country": "Lietuva",
     "active": true
