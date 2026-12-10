@@ -251,9 +251,12 @@ input:checked + .slider::before { transform: translateX(20px); }
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <h1>Konteinerių valdymas</h1>
-    <p>Įveskite administratoriaus slaptažodį.</p>
-    <input type="password" id="passInput" placeholder="Slaptažodis" autocomplete="current-password">
-    <button onclick="login()">Prisijungti</button>
+    <p>Prisijunkite asmeniniu „GitHub“ prieigos raktu.</p>
+    <label for="passInput">„GitHub“ prieigos raktas</label>
+    <input type="password" id="passInput" placeholder="Asmeninis prieigos raktas" autocomplete="off" spellcheck="false">
+    <button id="loginBtn" onclick="login()">Prisijungti</button>
+    <p style="font-size:12px;margin-top:16px;">Raktas siunčiamas tik „GitHub“ ir laikomas tik šio puslapio atmintyje. Atsijungus ar perkrovus puslapį, įveskite iš naujo.</p>
+    <p style="font-size:12px;"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Sukurti asmeninį raktą</a> · <a href="https://github.com/Biomotorai/map#administravimas" target="_blank" rel="noopener noreferrer">Prisijungimo instrukcija</a></p>
     <div class="login-error" id="loginError"></div>
   </div>
 </div>
@@ -264,7 +267,7 @@ input:checked + .slider::before { transform: translateX(20px); }
     <div class="topbar-title">Konteinerių valdymas</div>
     <div class="topbar-actions">
       <button class="btn btn-ghost" onclick="reloadData()" title="Iš naujo užkrauti iš serverio">↻ Atnaujinti</button>
-      <button class="btn btn-ghost" onclick="openGithubSettings()" title="GitHub nustatymai">⚙️ Nustatymai</button>
+      <span id="signedInUser" aria-live="polite"></span>
       <button class="btn btn-ghost" onclick="logout()">Atsijungti</button>
       <button class="btn btn-ghost" onclick="downloadJson()" title="Atsisiųsti JSON failą atsarginei kopijai">📥 Atsisiųsti</button>
       <button class="btn btn-primary" id="saveBtn" onclick="saveToGithub()" disabled>💾 Įrašyti į GitHub</button>
@@ -410,78 +413,20 @@ input:checked + .slider::before { transform: translateX(20px); }
   </div>
 </div>
 
-<!-- GitHub nustatymų modalas -->
-<div class="modal-overlay" id="githubModal">
-  <div class="modal" style="max-width: 560px;">
-    <div class="modal-header">
-      <h2>⚙️ GitHub nustatymai</h2>
-      <button class="modal-close" onclick="closeGithubModal()">&times;</button>
-    </div>
-    <div class="modal-body">
-      <p style="margin: 0 0 16px; color: var(--color-text-muted); font-size: 14px;">
-        Įveskite GitHub repozitorijos duomenis, kad pakeitimai keliautų tiesiai į svetainę be FTP įkėlimo.
-      </p>
-
-      <div class="form-group">
-        <label>GitHub savininkas (owner / username)</label>
-        <input type="text" id="ghOwner" placeholder="pvz. biomotorai">
-        <p class="form-hint">Iš URL: github.com/<b>OWNER</b>/repo</p>
-      </div>
-
-      <div class="form-group">
-        <label>Repozitorijos pavadinimas</label>
-        <input type="text" id="ghRepo" placeholder="pvz. biomotorai.github.io">
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label>Branch'as</label>
-          <input type="text" id="ghBranch" placeholder="main" value="main">
-        </div>
-        <div class="form-group">
-          <label>Failo kelias repo'e</label>
-          <input type="text" id="ghPath" placeholder="konteineriai.json" value="konteineriai.json">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>GitHub Personal Access Token (PAT)</label>
-        <input type="password" id="ghToken" placeholder="ghp_... arba github_pat_...">
-        <p class="form-hint">
-          Susikurti: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a><br>
-          • Repository access → tik šitas vienas repo<br>
-          • Permissions → <b>Contents: Read and write</b><br>
-          • Galiojimo laikas → bent 90 d. arba ilgesnis<br>
-          Tokenas saugomas tik šiame naršyklėje, niekam nesiunčiamas.
-        </p>
-      </div>
-
-      <div id="ghTestResult" style="font-size: 13px; min-height: 20px; margin-top: 8px;"></div>
-    </div>
-    <div class="modal-footer">
-      <div class="left">
-        <button class="btn btn-danger btn-sm" onclick="clearGithubSettings()" id="ghClearBtn" style="display:none;">Pamiršti nustatymus</button>
-      </div>
-      <div class="right">
-        <button class="btn btn-ghost" onclick="testGithubConnection()">🔌 Patikrinti ryšį</button>
-        <button class="btn btn-ghost" onclick="closeGithubModal()">Atšaukti</button>
-        <button class="btn btn-primary" onclick="saveGithubSettings()">Išsaugoti</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ==" crossorigin="anonymous"></script>
 <script>
 // ============================================================
 // KONFIGŪRACIJA
 // ============================================================
-// SVARBU: pakeiskite šį slaptažodį prieš naudojimą!
-// Numatytasis hash atitinka "biomotorai2026"
-// Naują hash sugeneruoti: atidarykite naršyklės konsolę (F12) ir įvykdykite:
-//   crypto.subtle.digest("SHA-256", new TextEncoder().encode("jūsų_slaptažodis")).then(h => console.log(Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2,"0")).join("")))
-const PASSWORD_HASH = "33a55dcfb7a447e621b3b5b69d239a63d5767e81598d0b938f4dbf53caf1b4dd";
-const DATA_URL = 'konteineriai.json';
+const REPOSITORY = Object.freeze({ owner: 'Biomotorai', repo: 'map', branch: 'main', path: 'konteineriai.json' });
+// Papildomas prisijungimo patikrinimas. Tikras įrašymo teises visada tikrina GitHub.
+const ADMIN_LOGINS = Object.freeze(['donataska', 'pmhousehold']);
+const API_ROOT = 'https://api.github.com';
+const CONTENTS_URL = API_ROOT + '/repos/Biomotorai/map/contents/konteineriai.json';
+let githubSession = null;
+let loadedSha = null;
+let saving = false;
+let authenticating = false;
 
 // ============================================================
 // BŪSENA
@@ -489,45 +434,82 @@ const DATA_URL = 'konteineriai.json';
 let containers = [];
 let unsavedChanges = new Set();
 let selection = new Set();
-let initialSnapshot = "";  // JSON pradinės būsenos, kad žinotume ar yra pakeitimų
+let initialSnapshot = "[]";  // JSON pradinės būsenos, kad žinotume ar yra pakeitimų
 let editingId = null;      // null = pridedamas naujas
 let editMap = null, editMarker = null;
 
 // ============================================================
 // AUTENTIFIKACIJA
 // ============================================================
-async function sha256(text) {
-  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+// Pašalinti seno administravimo varianto naršyklėje paliktą raktą ir sesijos žymę.
+try { localStorage.removeItem('biomotorai_gh_config'); } catch (_) {}
+try { sessionStorage.removeItem('biomotorai_admin_auth'); } catch (_) {}
+
+function githubHeaders(token) {
+  return { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28' };
 }
 async function login() {
-  const pass = document.getElementById('passInput').value;
+  if (authenticating || githubSession) return;
+  const input = document.getElementById('passInput');
   const errorEl = document.getElementById('loginError');
-  if (!pass) { errorEl.textContent = 'Įveskite slaptažodį'; return; }
-  const hash = await sha256(pass);
-  if (hash !== PASSWORD_HASH) {
-    errorEl.textContent = 'Neteisingas slaptažodis';
-    document.getElementById('passInput').value = '';
-    return;
+  const token = input.value.trim();
+  input.value = '';
+  errorEl.textContent = '';
+  if (!token) { errorEl.textContent = 'Įveskite asmeninį „GitHub“ prieigos raktą.'; return; }
+  authenticating = true;
+  document.getElementById('loginBtn').disabled = true;
+  try {
+    const headers = githubHeaders(token);
+    const userResponse = await fetch(API_ROOT + '/user', { headers, cache: 'no-store', redirect: 'error' });
+    if (!userResponse.ok) throw new Error('Raktas negalioja arba „GitHub“ neleidžia prisijungti.');
+    const user = await userResponse.json();
+    if (typeof user.login !== 'string' || !ADMIN_LOGINS.includes(user.login.toLowerCase())) {
+      throw new Error('Šiai „GitHub“ paskyrai administravimas nesuteiktas.');
+    }
+    const repoResponse = await fetch(API_ROOT + '/repos/Biomotorai/map', { headers, cache: 'no-store', redirect: 'error' });
+    if (!repoResponse.ok) throw new Error('Nepavyko patikrinti saugyklos teisių.');
+    const repo = await repoResponse.json();
+    if (repo.permissions?.push !== true) throw new Error('Paskyra arba raktas neturi reikiamos prieigos prie Biomotorai/map. Patikrinkite rakto ir saugyklos teises.');
+    githubSession = { token, login: user.login };
+    if (!await loadData()) throw new Error('Nepavyko užkrauti konteinerių. Bandykite dar kartą.');
+    showAdmin();
+  } catch (error) {
+    clearSession();
+    errorEl.textContent = error.message;
+  } finally {
+    authenticating = false;
+    document.getElementById('loginBtn').disabled = false;
   }
-  sessionStorage.setItem('biomotorai_admin_auth', '1');
-  showAdmin();
 }
-function logout() {
-  if (hasUnsaved() && !confirm('Turite neišsaugotų pakeitimų. Tikrai norite atsijungti?')) return;
-  sessionStorage.removeItem('biomotorai_admin_auth');
+function clearSession() {
+  githubSession = null;
+  loadedSha = null;
+  containers = [];
+  initialSnapshot = '[]';
+  unsavedChanges.clear();
+  selection.clear();
   document.getElementById('adminApp').classList.remove('active');
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('passInput').value = '';
+  document.getElementById('signedInUser').textContent = '';
+  document.getElementById('tbody').innerHTML = '';
+  document.getElementById('editModal').classList.remove('active');
+}
+function logout() {
+  if (saving) return;
+  if (hasUnsaved() && !confirm('Turite neišsaugotų pakeitimų. Tikrai norite atsijungti?')) return;
+  clearSession();
   document.getElementById('loginError').textContent = '';
 }
 function showAdmin() {
+  if (!githubSession) return;
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminApp').classList.add('active');
-  loadData();
+  document.getElementById('signedInUser').textContent = githubSession.login;
 }
 document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-if (sessionStorage.getItem('biomotorai_admin_auth') === '1') showAdmin();
+window.addEventListener('pagehide', clearSession);
 
 // ============================================================
 // TABS
@@ -540,11 +522,38 @@ function switchTab(name) {
 // ============================================================
 // DUOMENŲ UŽKROVIMAS
 // ============================================================
+function validateContainers(data) {
+  if (!Array.isArray(data)) throw new Error('Neteisingas konteinerių failo formatas.');
+  const ids = new Set();
+  data.forEach(c => {
+    if (!c || !Number.isSafeInteger(c.id) || c.id < 1 || ids.has(c.id) ||
+        !Number.isFinite(c.lat) || Math.abs(c.lat) > 90 ||
+        !Number.isFinite(c.lng) || Math.abs(c.lng) > 180 ||
+        !['address', 'city', 'country'].every(key => typeof c[key] === 'string') ||
+        (c.active !== undefined && typeof c.active !== 'boolean')) {
+      throw new Error('Konteinerių faile yra netinkamų arba pasikartojančių duomenų.');
+    }
+    ids.add(c.id);
+  });
+  return data;
+}
 async function loadData() {
+  const session = githubSession;
+  if (!session || saving) return false;
   try {
-    const response = await fetch(DATA_URL + '?v=' + Date.now());
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    containers = await response.json();
+    const response = await fetch(CONTENTS_URL + '?ref=main', {
+      headers: githubHeaders(session.token), cache: 'no-store', redirect: 'error'
+    });
+    if (!response.ok) throw new Error('Nepavyko užkrauti duomenų iš „GitHub“ (' + response.status + ').');
+    const file = await response.json();
+    if (file.encoding !== 'base64' || typeof file.content !== 'string' || typeof file.sha !== 'string') {
+      throw new Error('Neteisingas „GitHub“ failo atsakymas.');
+    }
+    const bytes = Uint8Array.from(atob(file.content.replace(/\s/g, '')), ch => ch.charCodeAt(0));
+    const data = validateContainers(JSON.parse(new TextDecoder().decode(bytes)));
+    if (githubSession !== session) return false;
+    containers = data;
+    loadedSha = file.sha;
     initialSnapshot = JSON.stringify(containers);
     unsavedChanges.clear();
     selection.clear();
@@ -552,8 +561,10 @@ async function loadData() {
     renderTable();
     updateStats();
     updateSaveBtn();
+    return true;
   } catch (err) {
-    alert('Nepavyko užkrauti duomenų: ' + err.message + '\n\nPatikrinkite, ar konteineriai.json yra tame pačiame aplanke.');
+    alert('Nepavyko užkrauti duomenų: ' + err.message);
+    return false;
   }
 }
 function reloadData() {
@@ -651,7 +662,7 @@ function bulkSet(active) {
 }
 function bulkDelete() {
   if (selection.size === 0) return;
-  if (!confirm(`Tikrai ištrinti ${selection.size} konteinerį(-ius)? Šis veiksmas matysis tik po failo atsisiuntimo ir įkėlimo.`)) return;
+  if (!confirm(`Tikrai ištrinti ${selection.size} konteinerį(-ius)? Viešas žemėlapis pasikeis tik paspaudus „Įrašyti į GitHub“.`)) return;
   containers = containers.filter(c => !selection.has(c.id));
   selection.clear(); document.getElementById('selectAll').checked = false;
   populateCityFilter(); renderTable(); updateStats(); updateSaveBtn();
@@ -762,7 +773,7 @@ function saveEdit() {
 
   if (!address) { alert('Įveskite adresą'); return; }
   if (!city) { alert('Įveskite miestą'); return; }
-  if (isNaN(lat) || isNaN(lng)) { alert('Nustatykite koordinates (spustelėkite žemėlapyje arba įveskite rankiniu būdu)'); return; }
+  if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lng) || Math.abs(lng) > 180) { alert('Nustatykite koordinates (spustelėkite žemėlapyje arba įveskite rankiniu būdu)'); return; }
 
   if (editingId === null) {
     const newId = containers.reduce((mx, c) => Math.max(mx, c.id), 0) + 1;
@@ -797,116 +808,18 @@ function downloadJson() {
 // ============================================================
 // GITHUB INTEGRACIJA
 // ============================================================
-const GH_STORAGE_KEY = 'biomotorai_gh_config';
-
 function getGithubConfig() {
-  try {
-    const raw = localStorage.getItem(GH_STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch (e) { return null; }
-}
-
-function setGithubConfig(cfg) {
-  localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg));
-}
-
-function openGithubSettings() {
-  const cfg = getGithubConfig();
-  if (cfg) {
-    document.getElementById('ghOwner').value = cfg.owner || '';
-    document.getElementById('ghRepo').value = cfg.repo || '';
-    document.getElementById('ghBranch').value = cfg.branch || 'main';
-    document.getElementById('ghPath').value = cfg.path || 'konteineriai.json';
-    document.getElementById('ghToken').value = cfg.token || '';
-    document.getElementById('ghClearBtn').style.display = 'inline-flex';
-  } else {
-    document.getElementById('ghOwner').value = '';
-    document.getElementById('ghRepo').value = '';
-    document.getElementById('ghBranch').value = 'main';
-    document.getElementById('ghPath').value = 'konteineriai.json';
-    document.getElementById('ghToken').value = '';
-    document.getElementById('ghClearBtn').style.display = 'none';
-  }
-  document.getElementById('ghTestResult').textContent = '';
-  document.getElementById('githubModal').classList.add('active');
-}
-
-function closeGithubModal() {
-  document.getElementById('githubModal').classList.remove('active');
-}
-
-function saveGithubSettings() {
-  const cfg = {
-    owner: document.getElementById('ghOwner').value.trim(),
-    repo: document.getElementById('ghRepo').value.trim(),
-    branch: document.getElementById('ghBranch').value.trim() || 'main',
-    path: document.getElementById('ghPath').value.trim() || 'konteineriai.json',
-    token: document.getElementById('ghToken').value.trim()
-  };
-  if (!cfg.owner || !cfg.repo || !cfg.token) {
-    document.getElementById('ghTestResult').innerHTML = '<span style="color:var(--color-danger);">Užpildykite owner, repo ir token laukus.</span>';
-    return;
-  }
-  setGithubConfig(cfg);
-  document.getElementById('ghTestResult').innerHTML = '<span style="color:var(--color-success);">✓ Nustatymai išsaugoti.</span>';
-  setTimeout(closeGithubModal, 800);
-}
-
-function clearGithubSettings() {
-  if (!confirm('Pamiršti GitHub nustatymus (token, repo)? Reikės įvesti iš naujo.')) return;
-  localStorage.removeItem(GH_STORAGE_KEY);
-  closeGithubModal();
-  alert('Nustatymai pašalinti.');
-}
-
-async function testGithubConnection() {
-  const cfg = {
-    owner: document.getElementById('ghOwner').value.trim(),
-    repo: document.getElementById('ghRepo').value.trim(),
-    branch: document.getElementById('ghBranch').value.trim() || 'main',
-    path: document.getElementById('ghPath').value.trim() || 'konteineriai.json',
-    token: document.getElementById('ghToken').value.trim()
-  };
-  const resultEl = document.getElementById('ghTestResult');
-  if (!cfg.owner || !cfg.repo || !cfg.token) {
-    resultEl.innerHTML = '<span style="color:var(--color-danger);">Užpildykite owner, repo ir token.</span>';
-    return;
-  }
-  resultEl.innerHTML = '<span style="color:var(--color-text-muted);">Tikrinama…</span>';
-  try {
-    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${cfg.branch}`;
-    const response = await fetch(url, {
-      headers: {
-        'Authorization': `Bearer ${cfg.token}`,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
-    });
-    if (response.ok) {
-      const data = await response.json();
-      resultEl.innerHTML = `<span style="color:var(--color-success);">✓ Ryšys veikia. Failas rastas (${(data.size/1024).toFixed(1)} KB).</span>`;
-    } else if (response.status === 401) {
-      resultEl.innerHTML = '<span style="color:var(--color-danger);">✗ Neteisingas token (401).</span>';
-    } else if (response.status === 404) {
-      resultEl.innerHTML = '<span style="color:var(--color-danger);">✗ Nerasta. Patikrinkite owner, repo, branch, path (404).</span>';
-    } else {
-      resultEl.innerHTML = `<span style="color:var(--color-danger);">✗ Klaida: ${response.status}</span>`;
-    }
-  } catch (e) {
-    resultEl.innerHTML = `<span style="color:var(--color-danger);">✗ Tinklo klaida: ${e.message}</span>`;
-  }
+  return githubSession ? { ...REPOSITORY, token: githubSession.token } : null;
 }
 
 // Pagrindinė įrašymo funkcija
 async function saveToGithub() {
   const cfg = getGithubConfig();
-  if (!cfg || !cfg.token) {
-    if (confirm('GitHub nustatymai dar nesukonfigūruoti. Atidaryti nustatymus?')) {
-      openGithubSettings();
-    }
-    return;
-  }
+  if (!cfg || !cfg.token || !loadedSha || saving) return;
+  try { validateContainers(containers); } catch (error) { alert(error.message); return; }
+  if (containers.length === 0 && !confirm('Bus pašalinti VISI konteineriai iš viešo žemėlapio. Tęsti?')) return;
+  saving = true;
+  document.getElementById('adminApp').inert = true;
 
   // Surūšiuoti
   containers.sort((a, b) => {
@@ -921,20 +834,9 @@ async function saveToGithub() {
   saveBtn.innerHTML = '⏳ Įrašoma…';
 
   try {
-    // 1. Gauti dabartinę failo SHA reikšmę (būtina API'jai)
-    const getUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${cfg.branch}`;
-    const getResp = await fetch(getUrl, {
-      headers: {
-        'Authorization': `Bearer ${cfg.token}`,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
-    });
-    if (!getResp.ok) {
-      throw new Error(`Nepavyko gauti failo informacijos (${getResp.status}). Patikrinkite nustatymus.`);
-    }
-    const fileInfo = await getResp.json();
-    const sha = fileInfo.sha;
+    // Įrašyti tik tą versiją, kuri buvo užkrauta. GitHub atmes pasenusią SHA (409).
+    const getUrl = CONTENTS_URL;
+    const sha = loadedSha;
 
     // 2. Užkoduoti naują turinį Base64'u
     const jsonStr = JSON.stringify(containers, null, 2);
@@ -947,6 +849,7 @@ async function saveToGithub() {
 
     const putResp = await fetch(getUrl.split('?')[0], {
       method: 'PUT',
+      redirect: 'error',
       headers: {
         'Authorization': `Bearer ${cfg.token}`,
         'Accept': 'application/vnd.github+json',
@@ -962,10 +865,15 @@ async function saveToGithub() {
     });
 
     if (!putResp.ok) {
+      if (putResp.status === 409) throw new Error('Kitas administratorius pakeitė duomenis. Atsisiųskite savo pakeitimų kopiją, spauskite „Atnaujinti“ ir pritaikykite pakeitimus naujausiai versijai.');
+      if (putResp.status === 401 || putResp.status === 403) throw new Error('„GitHub“ neleido įrašyti. Patikrinkite rakto galiojimą, Contents: Read and write teises ir paskyros prieigą.');
       const errBody = await putResp.json().catch(() => ({}));
       throw new Error(`Įrašymas nepavyko (${putResp.status}): ${errBody.message || 'nežinoma klaida'}`);
     }
 
+    const saved = await putResp.json();
+    if (!saved.content?.sha) throw new Error('Įrašymo atsakymas nepatvirtintas. Prieš bandydami dar kartą, atnaujinkite duomenis.');
+    loadedSha = saved.content.sha;
     // Sėkmė
     initialSnapshot = JSON.stringify(containers);
     unsavedChanges.clear();
@@ -975,6 +883,8 @@ async function saveToGithub() {
   } catch (e) {
     alert('Klaida įrašant į GitHub:\n\n' + e.message + '\n\nGalite atsisiųsti failą ranka (mygtukas „📥 Atsisiųsti") kaip atsarginį variantą.');
   } finally {
+    saving = false;
+    document.getElementById('adminApp').inert = false;
     saveBtn.innerHTML = originalText;
     updateSaveBtn();
   }
@@ -988,3 +898,4 @@ window.addEventListener('beforeunload', e => { if (hasUnsaved()) { e.preventDefa
 </script>
 </body>
 </html>
+

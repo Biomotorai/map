@@ -1,193 +1,76 @@
 # Naudoto aliejaus surinkimo žemėlapis – Biomotorai
 
-Atskiras žemėlapio puslapis su:
-- Visais 457 konteineriais su koordinatėmis
-- Žymeklių grupavimu (clustering)
-- „Rasti artimiausią konteinerį" funkcija (geolokacija)
-- Navigacijos mygtukais: Google Maps, Waze, Apple Maps
-- 5 kalbų versijomis (LT, LV, EE, EN, RU) per URL parametrą
-- Administratoriaus panele konteinerių aktyvavimui/deaktyvavimui
+Viešas žemėlapis: https://biomotorai.github.io/map/  
+Administravimas: https://biomotorai.github.io/map/admin.html
 
----
+Žemėlapį ir konteinerių duomenis gali peržiūrėti visi. Failų viešumas nesuteikia teisės keisti originalų.
 
-## Kur saugomi failai (GitHub)
+## Administravimas
 
-Visi failai saugomi **GitHub Pages** repozitorijoje ir prieinami šiuo adresu:
+Administruoti numatytos asmeninės „GitHub“ paskyros:
 
-🌐 **https://biomotorai.github.io/map/**
+- `donataska` – savininkas;
+- `PmHouseHold` – patvirtintas kolega.
 
-| URL | Paskirtis |
-|-----|-----------|
-| `https://biomotorai.github.io/map/` | Viešas žemėlapis vartotojams |
-| `https://biomotorai.github.io/map/admin.html` | Administratoriaus panelė |
-| `https://biomotorai.github.io/map/konteineriai.json` | Duomenų failas (raw JSON) |
+Bendro administratoriaus slaptažodžio nėra. Prisijungiant „GitHub“ patikrina asmeninį prieigos raktą, o puslapis patikrina paskyros vardą ir saugyklos prieigą. Kiekvieną įrašymą papildomai autorizuoja „GitHub“ serveris.
 
-### Kaip atnaujinti failus per GitHub
+**Tikra prieigos kontrolė yra „GitHub“ saugyklos ir organizacijos teisės.** Puslapyje esantis `ADMIN_LOGINS` sąrašas yra papildomas prisijungimo patikrinimas; jis nepanaikina kitur suteiktų „GitHub“ teisių. Organizacijos savininkai, prieigą turinčios programos ir rašymo raktai taip pat gali turėti galimybę keisti failus. Šias teises reikia atskirai peržiūrėti.
 
-Kadangi failai hostuojami per **GitHub Pages**, naujus failus reikia įkelti į GitHub repozitoriją (ne per FTP):
+### Asmeninis prieigos raktas
 
-1. Eikite į repozitoriją: **https://github.com/biomotorai/map**
-2. Pasirinkite failą, kurį norite pakeisti (pvz. `konteineriai.json`)
-3. Spauskite pieštuką ✏️ arba „Add file → Upload files"
-4. Įkelkite naują failo versiją
-5. Spauskite **„Commit changes"** – per ~1 minutę pakeitimai matysis svetainėje
+Kiekvienas administratorius naudoja savo raktą. Rakto nekelkite į saugyklą ir nesidalykite su kolega.
 
-> 💡 **Greitesnis būdas `konteineriai.json` atnaujinimui:** atsisiųskite pakeitimus iš `admin.html`, tada įkelkite failą į GitHub repozitoriją per „Upload files".
+1. Organizacijos nariui rekomenduojamas [fine-grained raktas](https://github.com/settings/personal-access-tokens/new).
+2. Resource owner: **Biomotorai**; Repository access: **Only select repositories → map**.
+3. Repository permissions: **Contents → Read and write**. Kitų papildomų teisių nereikia.
+4. Nustatykite trumpą galiojimą, pavyzdžiui, 30 dienų, ir, jei reikia, patvirtinkite organizacijos prašymą.
+5. Įveskite raktą administravimo puslapyje.
 
----
+„GitHub“ fine-grained raktai šiuo metu nepalaiko organizacijos **outside collaborator** paskyrų. Kolega `PmHouseHold`, kol turi tokį statusą, gali naudoti [classic raktą](https://github.com/settings/tokens/new) su **public_repo** teise. Ji apima visus viešus projektus, kuriuos ši paskyra gali keisti, todėl rinkitės trumpą galiojimą. Norint kolegai naudoti tik `map` skirtą fine-grained raktą, pirmiausia reikia atskirai sutvarkyti jo narystę organizacijoje. [„GitHub“ apribojimai](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
 
-## Failų sąrašas
+Raktas siunčiamas tik HTTPS užklausomis į `api.github.com`. Jis laikomas tik puslapio atmintyje, nerašomas į `localStorage`, `sessionStorage`, slapukus ar URL. Perkrovus ar uždarius puslapį, arba atsijungus, reikia prisijungti iš naujo. Ankstesnė `biomotorai_gh_config` saugykla išvaloma atidarius naują administravimo puslapį tame pačiame naršyklės profilyje.
 
-| Failas | Paskirtis |
-|--------|-----------|
-| `index.html` | Pagrindinis žemėlapio puslapis vartotojams |
-| `admin.html` | Administratoriaus panelė (slaptažodžiu apsaugota) |
-| `konteineriai.json` | Duomenų failas su konteineriais (DAUGIAUSIAI keičiamas) |
-| `README.md` | Ši instrukcija |
+Seno rakto pašalinimas naršyklėje **neatšaukia jo „GitHub“**. Jei jis buvo bendras, per plačių teisių ar galėjo nutekėti, savininkas turi jį atšaukti „GitHub“ ir susikurti naują. Nenaudokite seno bendro slaptažodžio kitose sistemose.
 
----
+### Darbas su konteineriais
 
-## Įkėlimas į GitHub (vienkartinis darbas)
+1. Prisijunkite asmeniniu raktu.
+2. Ieškokite ir filtruokite konteinerius, keiskite būseną, adresus ar koordinates.
+3. **Atsisiųsti** išsaugo vietinę JSON kopiją; viešo žemėlapio nekeičia.
+4. **Įrašyti į GitHub** paskelbia pakeitimus. „GitHub Pages“ atnaujinimas gali užtrukti.
+5. Baigę spauskite **Atsijungti**.
 
-### 1 žingsnis – repozitorija
+Duomenys kraunami tiesiai iš `main` šakos per „GitHub“ API. Jei kitas administratorius pakeitė failą nuo jo užkrovimo, įrašymas atmetamas (HTTP 409). Atsisiųskite savo darbo kopiją, spauskite **Atnaujinti** ir pritaikykite savo pakeitimus naujausiai versijai.
 
-Failai jau saugomi GitHub repozitorijoje:
-**https://github.com/biomotorai/map**
+Tikrinami unikalūs teigiami skaitiniai ID, koordinačių ribos, tekstų ir aktyvumo tipai. Taip netinkamas ID negali būti įterptas kaip vykdomas kodas į administravimo lentelę.
 
-GitHub Pages automatiškai publikuoja juos adresu `https://biomotorai.github.io/map/`.
+## Prieigos ir šakos apsauga
 
-### 2 žingsnis – įkelti/atnaujinti failus
+Saugykla turi likti **Public**, kad dabartinis viešas „GitHub Pages“ adresas veiktų ir su nemokamu organizacijos planu.
 
-Naujus ar atnaujintus failus įkelkite per GitHub sąsają:
-1. Eikite į repozitoriją
-2. Spauskite **„Add file → Upload files"**
-3. Įkelkite reikiamus failus (`index.html`, `admin.html`, `konteineriai.json`)
-4. Spauskite **„Commit changes"**
+Savininkas turi patikrinti:
 
-### 3 žingsnis – patikrinti
+- **Settings → Collaborators and teams**: keitimo teisės tik patvirtintiems žmonėms; kolegai užtenka **Write**, nereikia **Admin**.
+- Organizacijos savininkus, paveldėtas prieigas, **Deploy keys** ir įdiegtas **GitHub Apps**.
+- **Settings → Rules → Rulesets**: aktyvi taisyklė `main` šakai, draudžianti šakos ištrynimą ir force push. Ji pati neuždraudžia normalių failo pakeitimų.
+- Įjungtą dviejų veiksnių autentifikavimą abiejose asmeninėse paskyrose.
 
-Atidarykite naršyklėje: **https://biomotorai.github.io/map/**
+Jei norite reikalauti pull request kiekvienam duomenų pakeitimui, reikia papildomai pakeisti administravimo įrašymo eigą. Dabartinis mygtukas rašo tiesiai į `main`, todėl tokio reikalavimo įjungimas jį užblokuotų.
 
-Turėtumėte matyti žemėlapį su konteineriais. Jei matote – įkėlimas pavyko.
+Naują administratorių pirmiausia patvirtina savininkas, tada suteikia minimalias „GitHub“ teises ir atnaujina `ADMIN_LOGINS`. Atimant prieigą reikia pašalinti tikras „GitHub“ teises bei nereikalingus raktus, ne vien vardą HTML faile.
 
-Administratoriaus panelė pasiekiama: **https://biomotorai.github.io/map/admin.html**
+## Atstatymas
 
----
+Kiekvienas sėkmingas įrašymas sukuria „GitHub“ commit. Klaidingus duomenis atkurkite iš konkrečios ankstesnės `konteineriai.json` versijos ir įrašykite kaip naują commit. Istorijos neperrašykite force push būdu.
 
-## Slaptažodžio nustatymas (BŪTINA prieš naudojant)
+## Failai ir kalbos
 
-**Numatytasis admin slaptažodis:** `***********`
+- `index.html` – viešas žemėlapis.
+- `index-test.html` – alternatyvus žemėlapio puslapis.
+- `admin.html` – administravimo sąsaja.
+- `konteineriai.json` – vieši konteinerių duomenys.
 
-**Tikrai pakeiskite** prieš pirmą naudojimą. Štai kaip:
+Kalbos: `?lang=lt`, `?lang=lv`, `?lang=ee`, `?lang=en`, `?lang=ru`. LT, LV ir EE filtruoja pagal šalį; EN ir RU rodo visas šalis.
 
-### Žingsnis po žingsnio
+Žemėlapį rodo Leaflet. Viešas puslapis naudoja OpenStreetMap plyteles, administravimo žemėlapis – CARTO. Bibliotekos kraunamos iš cdnjs; navigacijos nuorodos atveria pasirinktą žemėlapių paslaugą. Svetainės JavaScript vietos koordinačių neįrašo į „GitHub“.
 
-1. Atidarykite bet kurią naršyklę
-2. Paspauskite F12 (atsidarys naršyklės įrankiai)
-3. Pasirinkite skirtuką **Console**
-4. Įklijuokite šitą eilutę, pakeisdami `JŪSŲ_NAUJAS_SLAPTAŽODIS` į savo norimą:
-
-```javascript
-crypto.subtle.digest("SHA-256", new TextEncoder().encode("JŪSŲ_NAUJAS_SLAPTAŽODIS")).then(h => console.log(Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2,"0")).join("")))
-```
-
-5. Paspauskite Enter – pamatysite ilgą tekstą iš raidžių ir skaičių (tai vadinasi „hash")
-6. Atidarykite `admin.html` failą su tekstų redaktoriumi
-7. Suraskite šitą eilutę (apie 250 eilutę):
-
-```javascript
-const PASSWORD_HASH = "33a55dcfb7a447e621b3b5b69d239a63d5767e81598d0b938f4dbf53caf1b4dd";
-```
-
-8. Pakeiskite tekstą tarp kabučių į savo naują hash'ą
-9. Išsaugokite failą ir įkelkite į hosting'ą
-
----
-
-## Nuoroda iš pagrindinės svetainės
-
-Po įkėlimo, WordPress admin'e galite pakeisti dabartinę nuorodą į žemėlapį, kad ji vestų į naują adresą:
-
-**Naujas URL:** `https://biomotorai.github.io/map/`
-
-Pasirinktinai, pridėkite parametrą su kalba:
-- `https://biomotorai.github.io/map/?lang=lt` – lietuvių (rodo tik Lietuvos konteinerius)
-- `https://biomotorai.github.io/map/?lang=lv` – latvių (rodo tik Latvijos)
-- `https://biomotorai.github.io/map/?lang=ee` – estų (rodo tik Estijos)
-- `https://biomotorai.github.io/map/?lang=en` – anglų (rodo visus)
-- `https://biomotorai.github.io/map/?lang=ru` – rusų (rodo visus)
-
----
-
-## Kaip aktyvuoti/deaktyvuoti konteinerius
-
-Visi konteineriai pradžioje paženklinti kaip **aktyvūs**. Reikia rankiniu būdu deaktyvuoti tuos ~100, kurie neveikia.
-
-### Žingsnis po žingsnio
-
-1. Atidarykite: **https://biomotorai.github.io/map/admin.html**
-2. Įveskite admin slaptažodį
-3. Pamatysite visų 457 konteinerių sąrašą
-4. Naudokite paieškos langelį arba filtrus, kad rastumėte konkretų konteinerį
-5. Spauskite žalią jungiklį dešinėje pusėje – konteineris taps neaktyvus (raudonas)
-6. Galite pažymėti kelis iš karto su žymimaisiais langeliais ir naudoti masinį veiksmą („Deaktyvuoti pažymėtus")
-7. Kai baigsite, spauskite **„Atsisiųsti pakeitimus"** mygtuką viršuje dešinėje
-8. Atsiųstas `konteineriai.json` failas patenka į jūsų **Atsisiuntimai** aplanką
-9. Įkelkite šį naują failą į **GitHub repozitoriją** (`https://github.com/biomotorai/map`) – pakeisdami senąjį `konteineriai.json`
-10. Perkraukite žemėlapio puslapį (Ctrl+F5) – pakeitimai matosi visiems vartotojams
-
-### Patarimai
-
-- **Masinis veiksmas:** spauskite žymimąjį langelį stulpelio antraštėje, tada „Deaktyvuoti pažymėtus" – galite per 5 minutes deaktyvuoti visus 100+ konteinerių
-- **Filtrai padeda:** pasirinkite miestą iš dropdown'o, kad matytumėte tik to miesto konteinerius
-- **Paieška:** įveskite gatvės pavadinimą („Karmelitų" arba „Vilnius")
-- **Geltonas indikatorius:** kai keičiate būseną, eilutė pasidaro geltona – tai reiškia, kad pakeitimas dar neišsaugotas
-
----
-
-## Greitas atstatymas (jei kažkas blogai)
-
-Jeigu sugadinote `konteineriai.json` failą:
-
-1. Atsisiųskite originalų `konteineriai.json` failą iš pradinio paketo
-2. Įkelkite atgal į hosting'ą
-
-Originalus failas turi 457 konteinerius, visi pažymėti `"active": true`.
-
----
-
-## Daugiakalbystė
-
-Žemėlapis kaip atskiras puslapis turi tik vieną kalbos perjungimo elementą viršuje (LT/LV/EE/EN/RU). Jeigu norite, kad iš pagrindinės svetainės nuoroda iškart vestų į teisingą kalbą – pridėkite `?lang=XX` prie URL.
-
-WordPress'e galima pakeisti meniu nuorodas tokiu būdu:
-- LT puslapyje meniu nuoroda → `https://biomotorai.github.io/map/?lang=lt`
-- EN puslapyje meniu nuoroda → `https://biomotorai.github.io/map/?lang=en`
-- ir t.t.
-
----
-
-## Techninės detalės
-
-- **Žemėlapio variklis:** Leaflet 1.9.4 (atviro kodo, nemokama)
-- **Plytelės:** Carto Positron (nemokamos)
-- **Grupavimas:** Leaflet.markercluster (atviro kodo)
-- **Backend:** nereikia (visi duomenys statiniame JSON faile)
-- **Saugumas:** admin'as apsaugotas SHA-256 hash'u, pats slaptažodis niekur nesaugomas
-- **Naršyklės:** veikia visose šiuolaikinėse naršyklėse (Chrome, Safari, Firefox, Edge)
-- **Mobilūs:** pilnai responsive
-
-Žemėlapis nesiunčia jokių duomenų jokiems trečiosios šalies serveriams, išskyrus žemėlapio plyteles iš Carto. Vartotojo lokacija lieka tik naršyklėje.
-
----
-
-## Atnaujinimai ateityje
-
-### Pridėti naują konteinerį
-Tiesiogiai redaguoti `konteineriai.json` failą tekstų redaktoriumi. Pridėti naują objektą su unikaliu ID, koordinatėmis, adresu, miestu, šalimi ir `"active": true`. Įkelti atnaujintą failą.
-
-### Pakeisti adresą ar koordinatę
-Tas pats kaip pridėti – tiesiogiai redaguoti JSON failą.
-
-### Statistika
-Šiuo metu nėra integruotos statistikos. Jei norėsite – galima pridėti Google Analytics arba Plausible per `<script>` blokus index.html faile.
