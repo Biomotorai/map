@@ -495,6 +495,627 @@
     "active": true
   },
   {
+    "id": 2779,
+    "lat": 54.931211,
+    "lng": 23.940629,
+    "address": "Šiaurės pr. 69, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2780,
+    "lat": 54.93124,
+    "lng": 23.937645,
+    "address": "Šiaurės pr. 77, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2781,
+    "lat": 54.929463,
+    "lng": 23.931305,
+    "address": "Šiaurės pr. 101, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2782,
+    "lat": 54.9307,
+    "lng": 23.962907,
+    "address": "Šiaurės pr. 29, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2783,
+    "lat": 54.930848,
+    "lng": 23.952994,
+    "address": "Šiaurės pr. 59, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2784,
+    "lat": 54.931823,
+    "lng": 23.927173,
+    "address": "Ašigalio g. 53, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2785,
+    "lat": 54.933737,
+    "lng": 23.929284,
+    "address": "Ašigalio g. 41, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2786,
+    "lat": 54.933592,
+    "lng": 23.936259,
+    "address": "Ašigalio g. 15, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2787,
+    "lat": 54.92964,
+    "lng": 23.934572,
+    "address": "Ukmergės g. 31, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2788,
+    "lat": 54.925465,
+    "lng": 23.936905,
+    "address": "Ukmergės g. 6, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2789,
+    "lat": 54.927144,
+    "lng": 23.935856,
+    "address": "Ukmergės g. 15, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2790,
+    "lat": 54.92838,
+    "lng": 23.943221,
+    "address": "S. Žukausko g. 16, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2791,
+    "lat": 54.925119,
+    "lng": 23.941584,
+    "address": "S. Žukausko g. 1, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2792,
+    "lat": 54.930447,
+    "lng": 23.944347,
+    "address": "K. Škirpos g. 4, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2793,
+    "lat": 54.930314,
+    "lng": 23.949244,
+    "address": "P. Plechavičiaus g. 22, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2794,
+    "lat": 54.927261,
+    "lng": 23.948142,
+    "address": "P. Plechavičiaus g. 5, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2795,
+    "lat": 54.92762,
+    "lng": 23.955151,
+    "address": "V. Landsbergio-Žemkalnio g. 15, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2796,
+    "lat": 54.926188,
+    "lng": 23.952294,
+    "address": "P. Lukšio g. 39, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2797,
+    "lat": 54.926356,
+    "lng": 23.959047,
+    "address": "P. Lukšio g. 12, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2798,
+    "lat": 54.928196,
+    "lng": 23.965337,
+    "address": "Geležinio Vilko g. 20, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2799,
+    "lat": 54.923229,
+    "lng": 23.961485,
+    "address": "Savanorių pr. 314, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2800,
+    "lat": 54.920777,
+    "lng": 23.956258,
+    "address": "Savanorių pr. 294, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2801,
+    "lat": 54.915843,
+    "lng": 23.94544,
+    "address": "Savanorių pr. 246, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2802,
+    "lat": 54.93039,
+    "lng": 23.988926,
+    "address": "Partizanų g. 170, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2803,
+    "lat": 54.926764,
+    "lng": 23.998562,
+    "address": "Partizanų g. 228, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2804,
+    "lat": 54.925467,
+    "lng": 23.973529,
+    "address": "Partizanų g. 78, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2805,
+    "lat": 54.922095,
+    "lng": 23.964831,
+    "address": "Partizanų g. 56, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2806,
+    "lat": 54.913156,
+    "lng": 23.944439,
+    "address": "Partizanų g. 7, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2807,
+    "lat": 54.920662,
+    "lng": 23.975288,
+    "address": "V. Krėvės pr. 64, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2808,
+    "lat": 54.925908,
+    "lng": 23.995551,
+    "address": "V. Krėvės pr. 115A, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2809,
+    "lat": 54.915361,
+    "lng": 23.974632,
+    "address": "Kovo 11-osios g. 76, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2810,
+    "lat": 54.912542,
+    "lng": 23.968377,
+    "address": "Taikos pr. 79, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2811,
+    "lat": 54.911384,
+    "lng": 23.948949,
+    "address": "Taikos pr. 38, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2812,
+    "lat": 54.901003,
+    "lng": 23.972117,
+    "address": "K. Baršausko g. 88, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2813,
+    "lat": 54.896741,
+    "lng": 23.967279,
+    "address": "Biržiškių g. 1B, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2814,
+    "lat": 54.88862,
+    "lng": 24.005915,
+    "address": "T. Masiulio g. 17, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2815,
+    "lat": 54.889141,
+    "lng": 23.944061,
+    "address": "Prancūzų g. 32, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2816,
+    "lat": 54.888295,
+    "lng": 23.94201,
+    "address": "Prancūzų g. 14, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2817,
+    "lat": 54.888255,
+    "lng": 23.947139,
+    "address": "Ašmenos 2-oji g. 25, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2818,
+    "lat": 54.892149,
+    "lng": 23.954212,
+    "address": "Verkių g. 6, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2819,
+    "lat": 54.873434,
+    "lng": 23.935433,
+    "address": "Sodų g. 26, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2820,
+    "lat": 54.868558,
+    "lng": 23.941948,
+    "address": "A. Juozapavičiaus pr. 23, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2821,
+    "lat": 54.863966,
+    "lng": 23.961099,
+    "address": "Mažoji g. 7, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2822,
+    "lat": 54.858681,
+    "lng": 23.960812,
+    "address": "K. Veverskio g. 3, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2823,
+    "lat": 54.886371,
+    "lng": 23.898906,
+    "address": "Antanavos g. 21, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2824,
+    "lat": 54.926861,
+    "lng": 23.928714,
+    "address": "Sukilėlių pr. 77, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2825,
+    "lat": 54.919239,
+    "lng": 23.931891,
+    "address": "Kalniečių g. 166, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2826,
+    "lat": 54.92137,
+    "lng": 23.932923,
+    "address": "Kalniečių g. 184, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2827,
+    "lat": 54.911131,
+    "lng": 23.89761,
+    "address": "Neries kr. 13, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2828,
+    "lat": 54.907028,
+    "lng": 23.891146,
+    "address": "Neries kr. 4, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2829,
+    "lat": 54.914596,
+    "lng": 23.892586,
+    "address": "Varnių g. 22, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2830,
+    "lat": 54.914533,
+    "lng": 23.898082,
+    "address": "Varnių g. 40, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2831,
+    "lat": 54.917413,
+    "lng": 23.833847,
+    "address": "Raudondvario pl. 200, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2832,
+    "lat": 54.935871,
+    "lng": 23.888285,
+    "address": "Kuršių g. 2, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2833,
+    "lat": 54.933181,
+    "lng": 23.893606,
+    "address": "Šarkuvos g. 27, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2834,
+    "lat": 54.930302,
+    "lng": 23.892376,
+    "address": "Baltų pr. 5, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2835,
+    "lat": 54.928225,
+    "lng": 23.885055,
+    "address": "Baltų pr. 21, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2836,
+    "lat": 54.926319,
+    "lng": 23.880481,
+    "address": "Baltų pr. 59, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2837,
+    "lat": 54.924813,
+    "lng": 23.874841,
+    "address": "Baltų pr. 97, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2838,
+    "lat": 54.919151,
+    "lng": 23.865714,
+    "address": "Baltų pr. 161, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2839,
+    "lat": 54.925182,
+    "lng": 23.888016,
+    "address": "Baltijos g. 22, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2840,
+    "lat": 54.923445,
+    "lng": 23.883396,
+    "address": "Baltijos g. 48, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2841,
+    "lat": 54.920654,
+    "lng": 23.874604,
+    "address": "Baltijos g. 100, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2842,
+    "lat": 54.920869,
+    "lng": 23.869723,
+    "address": "Naujakurių g. 51, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2843,
+    "lat": 54.916818,
+    "lng": 23.866949,
+    "address": "Naujakurių g. 66, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2844,
+    "lat": 54.928968,
+    "lng": 23.894202,
+    "address": "J. Grušo g. 4, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2845,
+    "lat": 54.924941,
+    "lng": 23.877489,
+    "address": "Žiemgalių g. 17, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2846,
+    "lat": 54.920289,
+    "lng": 23.907776,
+    "address": "Kuršėnų g. 32, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
+    "id": 2847,
+    "lat": 54.931083,
+    "lng": 23.901204,
+    "address": "Rasytės g. 3, Kaunas",
+    "city": "Kaunas",
+    "country": "Lietuva",
+    "active": true
+  },
+  {
     "id": 2369,
     "lat": 54.752703,
     "lng": 23.49027,
